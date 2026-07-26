@@ -103,9 +103,9 @@ Flagged as unbacked, but a verifier found implementing code.
 | `README.md` | **Rust NIF acceleration** - Optional 30-200x speedup for fitness statistics | faber-tweann/native/faber_nn_nifs/src/lib.rs: fitness_stats/1 (line 767), k |
 | `README.md` | **Pure Erlang fallback** - Works on any system without Rust toolchain | src/tweann_nif_fallback.erl (full 592-line parity surface); src/tweann_nif. |
 | `README.md` | **Production ready** - Comprehensive logging, error handling, and process s | src/tweann_logger.erl (debug/info/warning/error/log), src/faber_tweann_sup. |
-| `README.md` | {deps, [{faber_tweann, "~> 1.0"}]}. | /home/rl/work/codeberg.org/rgfaber/faber-tweann/README.md:25 vs src/faber_t |
+| `README.md` | {deps, [{faber_tweann, "~> 1.0"}]}. | /home/rl/work/github.com/rgfaber/faber-tweann/README.md:25 vs src/faber_t |
 | `README.md` | **CfC Mode**: ~100x faster than ODE-based evaluation | faber-tweann/src/ltc_dynamics.erl: evaluate_cfc/4, evaluate_cfc/5, evaluate |
-| `README.md` | **Comprehensive Logging**: Structured logging throughout | /home/rl/work/codeberg.org/rgfaber/faber-tweann/src/tweann_logger.erl (debu |
+| `README.md` | **Comprehensive Logging**: Structured logging throughout | /home/rl/work/github.com/rgfaber/faber-tweann/src/tweann_logger.erl (debu |
 | `README.md` | **Rust NIF (optional)**: High-performance network evaluation | faber-tweann/src/tweann_nif.erl (compile_network/3, evaluate/2, evaluate_ba |
 | `guides/overview.md` | **LTC/CfC Neurons**: First TWEANN library to implement Liquid Time-Constant | faber-tweann/src/ltc_dynamics.erl (evaluate_cfc/4, evaluate_cfc/5, evaluate |
 | `guides/overview.md` | Based on DXNN2 by Gene Sher (from "Handbook of Neuroevolution Through Erlan | src/genotype.erl, src/constructor.erl, src/morphology.erl, src/functions.er |
@@ -122,7 +122,7 @@ Flagged as unbacked, but a verifier found implementing code.
 | `guides/architecture.md` | \\| Fault tolerance \\| Full crash \\| Graceful degradation \\| | neuron:handle_input_timeout/1 (src/neuron.erl:237-252) and cortex loop `{ne |
 | `guides/architecture.md` | - **Distributed Potential**: Network components can span multiple nodes | faber-neuroevolution/src/evaluate/neuroevolution_evaluator.erl:evaluate_bat |
 | `guides/architecture.md` | - **Hot Code Loading**: Update logic without stopping evolution | faber-tweann/src/morphology_registry.erl:158 code_change/3 (+ register/2, u |
-| `guides/c4-architecture.md` | 3. Constructor spawns Network Runtime processes from genotypes | /home/rl/work/codeberg.org/rgfaber/faber-neuroevolution/src/constructor.erl |
+| `guides/c4-architecture.md` | 3. Constructor spawns Network Runtime processes from genotypes | /home/rl/work/github.com/rgfaber/faber-neuroevolution/src/constructor.erl |
 | `guides/c4-architecture.md` | - **Language**: Erlang/OTP 24+ | src/ (48 .erl modules); OTP-floor-relevant API use in src/innovation.erl (p |
 | `guides/diagram-index.md` | - **Binary**: step, sgn (threshold logic) | functions.erl — bin/1 (lines 224-232), sgn/1 (lines 219-222), trinary/1 (li |
 | `guides/diagram-index.md` | ### Distributed Evolution Model  Multi-node evolution architecture. | faber-neuroevolution: src/evaluate/neuroevolution_evaluator.erl -> evaluate |
@@ -138,13 +138,13 @@ Flagged as unbacked, but a verifier found implementing code.
 | `guides/CUSTOM_MORPHOLOGIES.md` | Sensors and actuators connect to "scapes" - the environments they interact  | faber-tweann/src/sensor.erl (sense path, scape_pid branch ~:160-172), faber |
 | `guides/CUSTOM_MORPHOLOGIES.md` | This guide explains how to create custom morphologies for faber-tweann v0.9 | src/morphology_behaviour.erl (get_sensors/1, get_actuators/1 callbacks); sr |
 | `CLAUDE.md` | Tests require Mnesia initialization: ```erlang genotype:init_db(). genotype | faber-tweann/src/genotype.erl: init_db/0 (line 88), reset_db/0 (line 109);  |
-| `CLAUDE.md` | **morphology.erl** - Sensor/actuator specifications per problem domain | /home/rl/work/codeberg.org/rgfaber/faber-tweann/src/morphology.erl (get_Sen |
+| `CLAUDE.md` | **morphology.erl** - Sensor/actuator specifications per problem domain | /home/rl/work/github.com/rgfaber/faber-tweann/src/morphology.erl (get_Sen |
 | `CLAUDE.md` | Each morphology defines sensors and actuators for a problem domain: - xor_m | examples/xor/src/morphology_xor.erl:get_sensors/1,get_actuators/1 (xor_mimi |
 | `CLAUDE.md` | Uses **Erlang records** (not maps) for all data structures | include/records.hrl (23 record definitions); genotype.erl:96,147,151 (ETS k |
 | `CLAUDE.md` | rebar3 compile         # Compile all modules | rebar.config pre_hooks -> priv/build-nifs.sh (build_nif/1); src/ 48 modules |
-| `design_docs/code-analysis-god-modules.md` | \\| `genome_mutator` \\| 791 \\| 21 \\| ✅ **ACCEPTABLE** \\| Cohesive mutat | /home/rl/work/codeberg.org/rgfaber/faber-tweann/src/genome_mutator.erl (mut |
-| `design_docs/README.md` | ### DXNN2_CODEBASE_ANALYSIS.md (37KB, 970 lines) | /home/rl/work/codeberg.org/rgfaber/faber-tweann/design_docs/DXNN2_CODEBASE_ |
-| `README.md` | {faber_neuroevolution, "~> 0.12.0"} | /home/rl/work/codeberg.org/rgfaber/faber-neuroevolution/README.md:56 and sr |
+| `design_docs/code-analysis-god-modules.md` | \\| `genome_mutator` \\| 791 \\| 21 \\| ✅ **ACCEPTABLE** \\| Cohesive mutat | /home/rl/work/github.com/rgfaber/faber-tweann/src/genome_mutator.erl (mut |
+| `design_docs/README.md` | ### DXNN2_CODEBASE_ANALYSIS.md (37KB, 970 lines) | /home/rl/work/github.com/rgfaber/faber-tweann/design_docs/DXNN2_CODEBASE_ |
+| `README.md` | {faber_neuroevolution, "~> 0.12.0"} | /home/rl/work/github.com/rgfaber/faber-neuroevolution/README.md:56 and sr |
 | `README.md` | This library implements the first level of a hierarchical meta-learning sys | faber-neuroevolution: src/meta/meta_controller.erl (gen_server, update/2, g |
 | `README.md` | The Liquid Conglomerate is a novel architecture that uses hierarchical **Li | faber-neuroevolution/src/silos/lc_chain.erl — ltc_forward/3 (:369), propaga |
 | `README.md` | **LTC Meta-Controller** - Adaptive hyperparameter optimization using Liquid | faber-neuroevolution/src/meta/meta_controller.erl (process_generation/2, fo |
@@ -154,15 +154,15 @@ Flagged as unbacked, but a verifier found implementing code.
 | `README.md` | **Phase-appropriate strategies** - Different strategies for exploration vs  | faber-neuroevolution/src/silos/task_silo/task_silo.erl — compute_l1_boosts_ |
 | `README.md` | [Cooperative Silos](guides/cooperative-silos.md) - Cross-silo communication | faber-neuroevolution/src/silos/lc_cross_silo.erl (emit/4, emit_batch/3, get |
 | `README.md` | hierarchical meta-learning system called the **Liquid Conglomerate** | faber-neuroevolution/src/silos/lc_chain.erl (init_level/2, level_to_morphol |
-| `guides/getting-started.md` | {faber_neuroevolution, "~> 0.12.0"} | /home/rl/work/codeberg.org/rgfaber/faber-neuroevolution/guides/getting-star |
+| `guides/getting-started.md` | {faber_neuroevolution, "~> 0.12.0"} | /home/rl/work/github.com/rgfaber/faber-neuroevolution/guides/getting-star |
 | `guides/cooperative-silos.md` | EffectiveEvals = lc_cross_silo:compute_effective_evals(ResourceSignals, Tas | faber-neuroevolution/src/silos/lc_cross_silo.erl:148-150 (get_effective_eva |
 | `guides/silos/social-silo.md` | \\| `social_reputation.erl` \\| Reputation management \\| Same \\| | social_silo.erl — update_reputation/3, get_reputation/2, update_reputation_ |
 | `guides/silos/temporal-silo.md` | \\| `temporal_silo_sensors.erl` \\| Sensor collection (12) \\| Same \\| | faber-neuroevolution/src/silos/temporal_silo/temporal_silo.erl:196 collect_ |
-| `guides/silos/morphological-silo.md` | \\| `morphological_silo_sensors.erl` \\| Sensor collection (10) \\| Same \\ | morphological_silo:collect_sensors/1 (/home/rl/work/codeberg.org/rgfaber/fa |
+| `guides/silos/morphological-silo.md` | \\| `morphological_silo_sensors.erl` \\| Sensor collection (10) \\| Same \\ | morphological_silo:collect_sensors/1 (/home/rl/work/github.com/rgfaber/fa |
 | `guides/silos/competitive-silo.md` | \\| `competitive_silo_sensors.erl` \\| Sensor collection (12) \\| Same \\| | faber-neuroevolution/src/silos/competitive_silo/competitive_silo.erl:202 co |
 | `guides/silos/economic-silo.md` | \\| `economic_silo_sensors.erl` \\| Sensor collection (12) \\| Same \\| | faber-neuroevolution/src/silos/economic_silo/economic_silo.erl — economic_s |
 | `guides/silos/communication-silo.md` | \\| `src/lc_silos/communication_silo.erl` \\| Main silo gen_server \\| | faber-neuroevolution/src/silos/communication_silo/communication_silo.erl (- |
-| `guides/silos/ecological-silo.md` | \\| `src/lc_silos/ecological_silo.erl` \\| Main silo gen_server \\| | /home/rl/work/codeberg.org/rgfaber/faber-neuroevolution/src/silos/ecologica |
+| `guides/silos/ecological-silo.md` | \\| `src/lc_silos/ecological_silo.erl` \\| Main silo gen_server \\| | /home/rl/work/github.com/rgfaber/faber-neuroevolution/src/silos/ecologica |
 | `guides/silos/regulatory-silo.md` | \\| `src/lc_silos/regulatory_silo.erl` \\| Main silo gen_server \\| | regulatory_silo (src/silos/regulatory_silo/regulatory_silo.erl) — -behaviou |
 | `guides/silos/developmental-silo.md` | \\| `src/lc_silos/developmental_silo.erl` \\| Main silo gen_server \\| | faber-neuroevolution: src/silos/developmental_silo/developmental_silo.erl ( |
 | `guides/lineage-tracking.md` | {faber_neuroevolution_esdb, "~> 0.1.0"} | faber-neuroevolution/src/silos/lc_event_emitter.erl (emit/3, emit/4, emit_b |
@@ -176,11 +176,11 @@ Flagged as unbacked, but a verifier found implementing code.
 | `README.md` | {faber_tweann, "~> 0.1.0"},     {faber_neuroevolution, "~> 0.1.0"} | faber-ecosystem/README.md lines 84-86 and 94-96; versions declared in faber |
 | `README.md` | {:faber_tweann, "~> 0.1.0"},     {:faber_neuroevolution, "~> 0.1.0"} | faber-ecosystem/README.md:90-98 (current text) backed by faber-tweann/src/f |
 | `README.md` | [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) | faber-ecosystem/LICENSE (MIT License, Copyright (c) 2026 R.G. Lefever) |
-| `README.md` | MIT - See [LICENSE](LICENSE) for details. | /home/rl/work/codeberg.org/rgfaber/faber-ecosystem/LICENSE (MIT License, Co |
+| `README.md` | MIT - See [LICENSE](LICENSE) for details. | /home/rl/work/github.com/rgfaber/faber-ecosystem/LICENSE (MIT License, Co |
 | `README.md` | It provides a **complete stack** for evolving adaptive AI controllers using | faber-tweann/src/topological_mutations.erl (add_neuron/1, add_outlink/1, ad |
 | `README.md` | - `evaluate_cfc_parallel/4` - Parallel CfC neurons | faber-nn-nifs/native/src/lib.rs:1506 `evaluate_cfc_parallel` (rustler NIF,  |
 | `README.md` | The NIFs are automatically detected and used by `faber_tweann`. No code cha | faber-tweann/src/tweann_nif.erl — detect_impl_module/0 + require_nif/0 (v2. |
 | `README.md` | The `tweann_nif` module in `faber_tweann` automatically detects this packag | faber-tweann/src/tweann_nif.erl:131 detect_impl_module/0 and :142 require_n |
 | `CHANGELOG.md` | ### Stable Release  First stable release. All APIs are considered stable. | src/faber_nn_nifs.erl (all APIs listed under the 1.0.0 entry, e.g. weight_d |
 | `CHANGELOG.md` | - **SIMD Batch Activations**: `tanh_batch/1`, `sigmoid_batch/1`, `relu_batc | faber-tweann/native/faber_nn_nifs/src/lib.rs:1369-1405 (tanh_batch, sigmoid |
-| `CHANGELOG.md` | [1.0.0]: https://github.com/rgfaber/faber-nn-nifs/compare/v0.1.0...v1.0.0 [ | /home/rl/work/codeberg.org/rgfaber/faber-nn-nifs/.git/config (remote "githu |
+| `CHANGELOG.md` | [1.0.0]: https://github.com/rgfaber/faber-nn-nifs/compare/v0.1.0...v1.0.0 [ | /home/rl/work/github.com/rgfaber/faber-nn-nifs/.git/config (remote "githu |
