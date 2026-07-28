@@ -4,6 +4,8 @@
 numbers games and the first embodied rung) and **058-062** (the Flatland/ALife front, run as
 P7 x P5/P6 convergence; see [`PLAN_FLATLAND.md`](PLAN_FLATLAND.md)).
 
+**Programme-level account of the whole 053-062 arc:** [`SYNTHESIS_P7.md`](SYNTHESIS_P7.md).
+
 > **The arc, in one line:** across six embodied rungs this simple neuro-ALife substrate refused to
 > produce persistent or escalating coevolutionary dynamics, from six independent angles. 057: no
 > coupling on the bare grid (a co-adapting opponent buys no more progress than a diverse static one).
