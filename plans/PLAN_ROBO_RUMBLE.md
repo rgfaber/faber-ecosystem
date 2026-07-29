@@ -1,0 +1,313 @@
+# PLAN — Robo Rumble: the tank-arena front
+
+**Status: OPENING (2026-07-29).** The successor front to [Flatland](PLAN_FLATLAND.md), which
+closed at insight 062 with the conclusion that further progress needs a **materially different
+substrate**, not another rung on that world. This is a proposal for that substrate, plus the
+distributed and public layers it could eventually carry.
+
+Primary programme: **P7 (Coevolution)**. Later, and separately, **P5 (Scale / Substrate)**.
+
+> **The front in one line:** a deterministic Erlang tank-battle engine, evolved neural
+> controllers, and one question asked first: does this substrate produce the intransitive,
+> cycling dynamics that the bare grid refused to produce? Everything mesh-facing is deferred
+> behind a signed answer to that question.
+
+---
+
+## 1. Why this substrate, stated honestly
+
+The closed programme established that a bare pursuit-evasion grid gives **monotone progress and
+zero intransitive triples** across four speed brackets, measured with a master-tournament cycling
+detector built and validated on a synthetic intransitive game where the answer was known.
+
+The hypothesis here is that a Robocode-family tank arena differs on exactly that axis.
+
+**The bet is OPEN, not reputed-true.** The DESIGN gate (below) corrected an overclaim and the
+correction is load-bearing, so it is recorded plainly:
+
+- The rock-paper-scissors reputation of Robocode belongs to the **human RoboRumble metagame**,
+  where authors deliberately wrote counters to the reigning champion: guess-factor guns beat
+  simple movement, wave surfing beats guess-factor guns, pattern matchers punish deterministic
+  surfers. That is a memetic ecosystem, not a demonstrated property of the payoff structure.
+- Even there the top of the ladder is fairly transitive; one champion held the throne for years.
+  The cycling is a mid-tier, specialist-strategy phenomenon.
+- For **evolved neural controllers** the evidence is roughly nil. Prior evolved-Robocode work
+  produced controllers well below the counter-strategy regime.
+
+So this front does not assume cycling. It tests for it, with the confound named in advance.
+
+### The three material differences from the exhausted grid
+
+1. **Partial observability.** Radar sweeps: you see only what you scan, and scanning costs turns
+   you could spend aiming. The grid agents had permanent full relative-position sensing. This is
+   the difference that makes prediction, targeting and evasion into real strategies.
+2. **An energy economy with a genuine decision.** Firing costs energy; hitting returns more than
+   it cost. That is a real risk-reward tradeoff, unlike Flatland's restraint lever, where the only
+   restraint available was declining to hunt, which was inseparable from starvation and therefore
+   not a lever at all (insight 062, the squeeze).
+3. **A high-dimensional action space** with independently steerable body, gun and radar, so
+   strategies can differ in kind rather than only in degree.
+
+### What this front does NOT answer
+
+Stated up front so no write-up can drift into implying otherwise.
+
+Battles are episodic and populations are maintained by the optimiser, so the open-population
+failure modes that closed Flatland (boom-bust to mutual extinction, no eco-evolutionary
+timescale) **cannot occur here**. That is not a solution to those results. It is a change of
+subject, and a legitimate one, but the extinction and persistence questions remain exactly as
+Flatland left them.
+
+---
+
+## 2. THE KILL GATE: the competence floor
+
+This is the single most important item in the plan and it comes from the DESIGN gate.
+
+> **Absence of cycling is uninterpretable unless the population has crossed a competence floor
+> at which counter-strategies are possible at all.**
+
+At low competence a tank arena is transitive: aim better, do not drive into walls, win. Counter-
+strategies only exist once there is something worth countering. A no-cycling result below the
+floor is a statement about the optimiser, not the substrate.
+
+This is not hypothetical. It is the same **search under-convergence** confound recorded as the
+live unresolved limitation of the closed programme (see [`SYNTHESIS_P7.md`](SYNTHESIS_P7.md),
+Limitations), and Programme 2 attempted to settle it and signed zero insights. Running this
+front without a floor would reproduce that confound in a new world.
+
+**Pre-registered floor.** A scripted gauntlet, hand-written, no evolution:
+
+| Bot | Purpose |
+|-----|---------|
+| sitting duck | engine smoke test; anything should beat it |
+| spinner | trivial motion, tests basic tracking |
+| rammer | punishes passivity and wall-hugging |
+| circle-strafer | punishes non-predictive aim |
+| simple predictive gun | **the floor**: requires non-trivial evasion |
+
+**Cycling evidence counts only once evolved champions reliably beat the predictive gun.** Below
+that line the front reports "evolution did not reach the regime where the question is askable",
+which is a cheaper but still signable finding, and it stops there.
+
+---
+
+## 3. Determinism is a day-one design decision
+
+Owning the engine converts verifiability from a blocker into a choice. Make the choice at the
+start; retrofitting it is not possible.
+
+**The hazard is the forward pass, not the physics.** Physics can trivially be integer or
+fixed-point. But `math:tanh/1` and `math:exp/1` come from libm and are **not bit-identical across
+libc versions**, so replay would break silently between two honest boxes, which is socially worse
+than cheating.
+
+**Rules for the match path:**
+
+- Fixed-point or integer physics. No wall clock anywhere in the loop. No turn timeouts.
+- No libm transcendentals, and no compiler-variable float contraction (FMA, SIMD reassociation).
+  Activations are fixed-point, table-driven, or a specified polynomial with fixed rounding.
+- **NIFs are not the hazard**; libm and float contraction are. A Rust NIF using fixed-point or a
+  specified approximation is deterministic and fast, and the faber-tweann performance story
+  survives intact. Do not ban NIFs; ban non-reproducible arithmetic.
+- A match is then a pure function of `(seed, genomeA_hash, genomeB_hash, engine_hash)`.
+
+**Deliverable, week one, non-negotiable:** a CI job that runs the same match on two different
+machines and diffs a trace hash, plus golden replay vectors checked into the repo. This is the
+load-bearing wall; if it is not green, nothing downstream is trustworthy.
+
+---
+
+## 4. Three tiers of battle
+
+A single undifferentiated notion of "battle" leads either to a database write in the hot loop or
+to discarding the scientific record. There are three tiers with three different storage answers.
+
+| Tier | Volume | Storage | Why |
+|------|--------|---------|-----|
+| **Inner-loop fitness battles** | thousands per generation | none; aggregate statistics only | Intermediate steps of an optimiser. Event-sourcing these puts a database write inside the hot loop and gives back the throughput that motivated a local engine in the first place. |
+| **Master-tournament cross-play** | low, deliberate, per checkpoint | **content-addressed results matrix**, flat append-only, beside the champion archive | This is the scientific instrument. It must be durable and re-analysable. The cycling detector consumes matrices, not event streams. |
+| **Ranked mesh visits** (phase 4+) | rare | signed records; embedded ReckonDB earns its place here | Non-repudiation and provenance are the actual requirement, and this is where dogfooding the house stack has real value. |
+
+---
+
+## 5. Component shape
+
+**The engine is a LIBRARY, not a service.** `robo_engine`, pinned and content-addressed. Both the
+training loop and any future arena depend on it. If training battles were to call an arena over
+the mesh, the network would be back inside the inner loop, which is the precise mistake this
+whole design exists to avoid.
+
+Raf's four-component proposal is the right eventual shape, but phases 0 to 2 collapse it, because
+a rumbler's only distinct job is accepting **foreign** genomes and in those phases there are no
+foreigners.
+
+| Component | Role | Phase |
+|-----------|------|-------|
+| `robo_engine` (library) | deterministic simulation, genome evaluation, gauntlet | 0 |
+| `hecate-robo-stable` | population, training, champion archive, cross-play matrices, migration | 0-2 |
+| `hecate-robo-rumbler` | accepts foreign genomes, signed visit ledger, verifier | 4 |
+| `hecate-robo-spectator` | subscribes to integration facts, read models, soft-real-time views | 5 |
+| macula.io LiveViews | public leaderboard | 5 |
+
+House conventions apply when those apps are written: CMD apps named for the **process** in verb
+form, never `manage_`; QRY apps as `query_{read_model}`; events as business verbs, never CRUD
+(so `champion_dispatched`, `visit_settled`, `lineage_advanced`, never `battle_created`);
+vertical slices only; and **domain events are not firehosed to the mesh**, a process manager
+decides which integration facts get a stable public contract.
+
+---
+
+## 6. The ladder
+
+Each phase produces a signable finding, and each gates the next.
+
+### Phase 0 — the instrument and the floor (target: 1 week)
+
+Build `robo_engine` with fixed-point physics and deterministic activations; the scripted gauntlet;
+the cross-box replay CI with golden vectors; a headless runner. Then single-population evolution
+against the gauntlet on **one box**.
+
+- **Kill gate 0a:** the engine behaves. Sitting duck loses to everything; the gauntlet bots rank
+  in the intended order.
+- **Kill gate 0b (representability):** a hand-constructed or hand-tuned controller beats the
+  predictive gun, proving the network class can express the capability, so any later failure is
+  dynamics rather than capacity. This mirrors the Flatland instrument rung, where representability
+  was ultimately settled by explicit construction in weight space.
+- **The finding:** does evolution reach the competence floor? If it does not, the front reports
+  that and **stops**. No mesh work, no coevolution.
+
+No ReckonDB. No evoq. No mesh. Those in phase 0 would eat the budget the phase exists to protect.
+
+### Phase 1 — the cycling question (target: 2 weeks, P7)
+
+Coevolution on **one island**. Champion archive every N generations, content-addressed with
+lineage. Cross-play matrices per checkpoint. Run the **existing, validated** master-tournament
+detector over the archive.
+
+- **The question:** does this substrate produce intransitivity where the bare grid did not?
+- **The mandatory control**, carried unchanged from insight 057: the live coevolving population
+  against a **time-shuffled frozen archive** of the same champions. If live does not beat
+  shuffled, the effect is curriculum diversity, not reciprocal coupling, which is exactly what
+  the grid programme found and what both reviewers expect to find again.
+- Both outcomes are signable. A confirmed cycle is the first positive open-endedness signal the
+  corpus has produced. A confirmed no-cycle, **above the competence floor**, is a much stronger
+  version of the grid's negative and closes the substrate-difference hypothesis honestly.
+
+### Phase 2 — islands (P5, and a SEPARATE question)
+
+Islands across the four beam nodes, mesh as migration transport only.
+
+**Phases 1 and 2 must not be merged.** Cycling is a P7 question, answerable on one island.
+Whether distribution and migration change the outcome is a P5 question. Introduce islands at the
+same moment as the cycling question and neither result can be attributed. This is the front's
+main self-inflicted-confound risk.
+
+### Phases 3+ — DEFERRED BY DESIGN
+
+Visiting protocol, signed results, matchmaking, verifier, rumbler, spectator, leaderboard.
+
+These are community surface with no audience acquisition plan. They are deferred not because
+they are wrong, but because they assume the substrate is already interesting.
+
+**Re-raise triggers** (from the adversary's standing kill case). If any of these occur, stop and
+re-open the question of whether to continue at all:
+
+1. More than two days go into spectator or LiveView before the cycling question has a signed answer.
+2. ReckonDB or evoq appear inside the training loop.
+3. The population never clears the competence floor and mesh-facing work continues anyway.
+4. Engine scope creeps toward Robocode fidelity (full rule set, melee, wall physics) beyond what
+   the question needs.
+
+---
+
+## 7. Leaderboard integrity (recorded now, built later)
+
+Recorded at phase 0 so it is not reinvented badly at phase 4. Assume determinism, replay and
+realm-issued identity all work; these are the attacks that survive all three.
+
+- **Commit-reveal seeds.** The challenge fixes both genome hashes and both parties' nonces;
+  `seed = hash(nonceA, nonceB, genomeA_hash, genomeB_hash, engine_hash)`. Neither side picks the
+  seed, and once nonces are revealed anyone can derive the result, so refusing to countersign a
+  loss achieves nothing.
+- **Pairings from a deterministic scheduler** (Swiss or rating-proximity), seeded from a hash
+  chain of prior published results. A result counts for rank **only if the scheduler proposed the
+  pairing before either side saw it**. This kills opponent farming and win-selective publication
+  in one move.
+- **No Elo.** Elo assumes a scalar skill, and this front's scientific hypothesis is precisely that
+  no scalar exists. Use a per-season round-robin of the top K. The full cross-table is what the
+  cycling detector wants anyway, so **the rating system and the scientific instrument become the
+  same object**.
+- **Private pre-training against a published champion is the metagame, not cheating.** Make it an
+  observable: time from publication to first defeat is a cycling-adjacent metric worth recording.
+- Per-identity daily ranked-match quota; engine hash in every signed result; **seasons keyed by
+  engine hash** (a physics change voids all prior results); a verifier that recomputes a random
+  sample plus every match that moves the top ten.
+- **Say "verifiable results without a trusted match server", never "trustless".** Replay does
+  nothing about Sybil identities farming rank against sock puppets; only accountable realm
+  identity does. Claim the weaker true thing.
+
+---
+
+## 8. Open design items (undecided, needed before the phase they belong to)
+
+- **Activation function representation**: fixed-point, table, or specified polynomial. Phase 0.
+- **Genome schema limits**: node and connection caps, weight ranges, serialized size cap,
+  per-battle tick and compute budget. Without these a visitor denial-of-services a host with a
+  pathological topology. Needed before phase 4, decided at phase 0 since it constrains the format.
+- **Island topology and migration policy**: ring, fully-connected, random; migration rate and
+  selection. This is the actual P5 experimental variable and it is currently unwritten.
+- **Cross-play matrix format** and the ingestion path from champion archive into the existing
+  detector. Phase 1.
+- **Host-side compute quotas** per visitor identity. Phase 4.
+- **Engine rule scope**: how much of Robocode to implement. Default to the minimum the question
+  needs; see re-raise trigger 4.
+
+---
+
+## 9. The DESIGN gate (2026-07-29)
+
+Passed. Three rounds with the adversary during design, before any code. What it changed:
+
+1. **Refused the intransitivity claim as stated.** "Robocode is rock-paper-scissors" is a property
+   of the human metagame, not a demonstrated property of the game, and is unevidenced for evolved
+   controllers. Section 1 is the corrected version.
+2. **Added the competence floor as a kill gate.** Without it a no-cycling result is uninterpretable
+   and reproduces the closed programme's own unresolved optimiser confound. This is the single most
+   valuable intervention of the three rounds.
+3. **Relocated the determinism hazard** from physics to the forward pass, and named libm rather
+   than NIFs as the thing to exclude.
+4. **Split battles into three tiers**, rescuing the master-tournament matrices that an earlier
+   "the domain event is the visit, not the battle" framing would have discarded.
+5. **Collapsed the four components for phases 0 to 2**, and deferred the mesh-facing apparatus
+   behind a signed answer with explicit re-raise triggers.
+6. **Designed the leaderboard integrity model** (commit-reveal, scheduler-proposed pairings, no
+   Elo), which had not been designed at all.
+
+Earlier rounds also established the two properties that make the front viable: what travels is
+**data, not code**, so a host evaluates foreign parameters in its own trusted engine and the
+mobile-code security problem collapses to schema validation; and the front is **self-populating**,
+so it is justified with zero external users, which was the adversary's original kill argument.
+
+---
+
+## 10. Prior art (report as replication, not discovery)
+
+- Eisenstein 2003, *Evolving Robocode Tank Fighters* (MIT AI Memo) — the direct predecessor;
+  evolved controllers, and evidence for the low-competence regime warned about in section 2.
+- Sher, *Handbook of Neuroevolution Through Erlang* — the BEAM neuroevolution heritage.
+- Cliff & Miller 1995 — CIAO / dominance tournaments; the cycling detector's origin.
+- Watson & Pollack 2001, De Jong 2004 — intransitive coevolution and numbers games.
+- Nolfi & Floreano 1998 — embodied competitive coevolution; note the closed programme found the
+  **opposite** of their cycling signature, so cite carefully.
+- Hillis 1990, Sims 1994 — coevolution with parasites; coevolved competing virtual creatures.
+
+## 11. Related
+
+- [`SYNTHESIS_P7.md`](SYNTHESIS_P7.md) — what the closed programme established and its limitations
+- [`PLAN_FLATLAND.md`](PLAN_FLATLAND.md) — the front this succeeds, and why it closed
+- [`CHARTER_P7_COEVOLUTION.md`](CHARTER_P7_COEVOLUTION.md) — the primary programme
+- [`CHARTER_P5_SCALE_SUBSTRATE.md`](CHARTER_P5_SCALE_SUBSTRATE.md) — phase 2 onward
+- [`CHARTER_P2_SEARCH_STRATEGIES.md`](CHARTER_P2_SEARCH_STRATEGIES.md) — where the optimiser
+  question is parked, and the reason the competence floor exists
+- [`PLAN_PROGRAMMES_ROOT.md`](PLAN_PROGRAMMES_ROOT.md) — the programme map

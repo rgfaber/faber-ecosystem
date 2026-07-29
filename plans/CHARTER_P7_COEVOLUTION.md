@@ -6,6 +6,11 @@ P7 x P5/P6 convergence; see [`PLAN_FLATLAND.md`](PLAN_FLATLAND.md)).
 
 **Programme-level account of the whole 053-062 arc:** [`SYNTHESIS_P7.md`](SYNTHESIS_P7.md).
 
+**Successor front (OPENING 2026-07-29):** [`PLAN_ROBO_RUMBLE.md`](PLAN_ROBO_RUMBLE.md) — a
+deterministic tank arena proposed as the materially different substrate 062 asked for. The
+programme's status stays CLOSED until that front signs something; it reopens on evidence, not
+on intent.
+
 > **The arc, in one line:** across six embodied rungs this simple neuro-ALife substrate refused to
 > produce persistent or escalating coevolutionary dynamics, from six independent angles. 057: no
 > coupling on the bare grid (a co-adapting opponent buys no more progress than a diverse static one).

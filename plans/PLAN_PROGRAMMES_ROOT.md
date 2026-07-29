@@ -53,6 +53,18 @@ arms-race dynamics). Instrument-first ladder, DESIGN-gated: rung 1 = the `flatla
 + decomposed graded benchmark + re-baseline 057 (**exp058 SIGNED insight 058**: scape works, net
 forages AND hunts, benchmark decomposes foraging/fleeing, 057 refusal reproduces); rung 2 = the
 energy-economy coupling question (exp059); rung 3 = many-agent open population. Each rung gated + signed.
+**CLOSED @062** with the verdict that further progress needs a materially different substrate.
+
+**Successor front — [Robo Rumble](PLAN_ROBO_RUMBLE.md) (OPENING 2026-07-29):** a deterministic
+Erlang tank arena, proposed as that materially different substrate. Primary programme **P7**;
+**P5** enters later and separately (merging them would make neither attributable). The hypothesis
+is that a Robocode-family game is intransitive where the bare grid was monotone, tested with the
+already-validated master-tournament detector. DESIGN-gated 2026-07-29, which refused the
+intransitivity claim as stated (it is a property of the human metagame, unevidenced for evolved
+controllers) and added the load-bearing **competence floor** kill gate: absence of cycling is
+uninterpretable below the level at which counter-strategies are possible. Phase 0 = engine
+library + scripted gauntlet + cross-box replay CI + does evolution reach the floor. Nothing
+mesh-facing until the cycling question is signed.
 
 The axes are chosen to be near-orthogonal so insights compose: a finding on one
 axis holds while the others vary. P6 is separate from P1 because the same
