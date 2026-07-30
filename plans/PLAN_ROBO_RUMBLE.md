@@ -162,6 +162,25 @@ form, never `manage_`; QRY apps as `query_{read_model}`; events as business verb
 vertical slices only; and **domain events are not firehosed to the mesh**, a process manager
 decides which integration facts get a stable public contract.
 
+**THE LIBRARY COULD SIMULATE A MATCH AND COULD NOT DRIVE ONE, and that is why the mesh half never
+started (found and part-fixed 2026-07-30).** The code turning arena state into a genome's 17 inputs,
+and its 5 outputs back into engine intents, lived inside the phase 0 experiment runner in
+faber-programmes. A host handed a foreign genome had no way to run it, so every rule of the game a
+visitor must agree to was absent from the only component that needs it. The blocker was never the
+wire format. Three rules were stranded:
+
+| Rule | Where it was | State |
+|------|--------------|-------|
+| The controller: 17-channel encoder, perception boundary, dead-reckoning tracker, 5-output decode | exp066 runner | **LANDED** as `faber_tweann/src/robo_pilot.erl`, 13 tests, full suite 1063 green. Behaviour-identical by construction; the decisive equivalence replay against the archived champions is OWED and belongs in faber-programmes. |
+| The 120-start generator, carrying the MEASURED heading-offset correction without which 70% of matches ended as censored stalemates | exp066 runner | **STILL STRANDED, and it is the divergence that matters most.** `robo_match:starts/0` in the library returns SIX hand-written starts, which the research superseded. Two hosts disagreeing on the start set produce results that cannot be compared, so a host building a match today would silently use the wrong set. |
+| The train / held-out / calibration split convention | exp066 runner | **STILL STRANDED.** |
+
+The pre-registration had named `robo_pilot` in advance. It was not created at the time because the
+engine pin IS the provenance of every phase 0 number, so the runner recorded the deviation instead
+of hiding it and noted the fix as a pin bump plus a file move. That is the correct call and it is
+also how a library ends up shipping without its own game rules for a whole phase: **a deviation
+recorded is not a deviation resolved.** Worth a standing check at every phase close.
+
 ---
 
 ## 6. The ladder
@@ -237,11 +256,44 @@ pre-registration, which has outgrown them:
 
 `faber-programmes/programmes/p7_coevolution/exp067_coevolution_cycling/exp067_coevolution_cycling.md`
 
-is its root, and the body is five parts beside it. **DESIGN gate: BUILD_WITH_CHANGES twice**, round
-1 with nine required changes and round 2 with six, all fifteen applied in place, no redesign asked
-for at either round. No arm has been run, no runner has been written, no panel has been measured
-and no verdict exists; by this front's standing rule no experiment code is written until the gate
-returns BUILD.
+is its root, and the body is **six** parts beside it. No arm has been run, no runner has been
+written, no panel has been measured and no verdict exists; by this front's standing rule no
+experiment code is written until the gate returns BUILD, and **it has not**.
+
+**PARKED 2026-07-30, DELIBERATELY, AFTER FOUR GATE ROUNDS. Not cancelled, parked.**
+
+The gate record, corrected: **four** rounds, not two. BUILD_WITH_CHANGES in round 1 with nine
+required changes, BUILD_WITH_CHANGES in round 2 with six, **REDESIGN in round 3** with seven, and
+**REDESIGN AGAIN in round 4**, unanswered. The first twenty-two changes are applied; round 4's three
+directions are recorded in the pre-registration's PART 6 and are not.
+
+**Why parked, and it is a diagnosis rather than fatigue.** Rounds 2, 3 and 4 each broke the
+instrument that separates the two rival stories, and twice they broke a fix the gate itself had
+prescribed. Read together the pattern is not sloppiness, it is that the question is malformed for
+this substrate as it currently stands. Phase 0 established that the strategy space is very nearly a
+single transitive ladder whose small cyclic residue tracks BEHAVIOURAL REGIME rather than competence
+and vanishes when two long-standoff outliers are dropped. Phase 1 asks whether coevolution finds and
+exploits cyclic pockets in a space our own measurements say has almost none. That is why every
+instrument either fires on noise or fires on nothing: round 4's finding is that the rebuilt rule has
+proven specificity and **measured-zero sensitivity**, failing to fire on the only real pocket
+occupants the corpus contains.
+
+**What unparks it, and this is the substantive reason to build the mesh half first.** A space with
+real pockets needs many INDEPENDENTLY TRAINED populations, from different people, on different
+hardware, under training regimes nobody coordinated. Twenty champions from one arm of one optimiser
+at one budget cannot produce non-transitivity, and phase 0 measured that they very nearly do not.
+The ranked mesh visits of phase 4 are therefore not a distraction from the science, they are the
+precondition for the question being askable at all. The front's phase ordering had the research half
+driving and the game half riding along; that is reversed as of this decision.
+
+**Two things carry forward unchanged and must not be re-derived.** The pre-registration's counting
+half survived every round the gate threw at it, and round 4 credits the
+calibration-before-runner discipline plus the honest withdrawal of the family-wise level. And the
+gate's own redirection stands as the best available design note: the paired
+coupled-against-decoupled contrast at shared random-number streams, currently demoted to a reported
+number, is replicated, shape-matched, level-bearing and directly on the causal question. Its
+phrasing was that the experiment worth running is already in that document and is not the one the
+decision rule decides.
 
 **The question as stated above is not the question the pre-registration asks, and the difference is
 load-bearing.** Phase 0's cross-play probe suggests a landscape that is very nearly a single
