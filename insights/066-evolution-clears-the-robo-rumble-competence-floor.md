@@ -370,3 +370,88 @@ sign nothing, hand it four concrete design notes rather than a result:
    already sits inside the pre-registered arms (arm D seed 2004 beats `predictive_gun` at 0.9625 while going
    0.0125 W / 0.98125 D against the sitting duck), which would put a REGISTERED intransitivity anchor in the
    feed beside the exploratory probe.
+
+## APPENDED CORRECTION AND POINTER, 2026-07-30
+
+Everything above is unchanged. The primary verdict is untouched: the floor is CLEARED at a median
+held-out 0.9750 against a pre-registered 0.5748, `verdict/2` was not modified, and `gates/0` still
+passes all seven instrument checks with `B` unchanged. What follows is the outcome of the four
+flag-and-record fixes the section above calls for, plus one **refutation of a claim made in this
+document**, which is the reason this section exists rather than a pointer alone.
+
+### A claim in this document is REFUTED
+
+This document's final section says: keep the `L` component `scripted_null/1` discards, because "it
+is the missing third leg of a candidate intransitive triple that already sits inside the
+pre-registered arms (arm D seed 2004 beats `predictive_gun` at 0.9625 while going 0.0125 W /
+0.98125 D against the sitting duck)."
+
+The recovery was done and **that candidate does not close.** Against arm D seed 2004 the sitting
+duck wins 1 of 160 and draws 157, so under this experiment's own convention, draws count as not
+beating, the duck does NOT beat 2004 and the leg fails. The number this document asked for is the
+number that refuted the triple it was asked for.
+
+What the recovery DID settle is the leg that was genuinely invisible. A rung win rate of 0.0 is
+consistent with 160 losses and with 160 draws, so the as-run feed could not say whether the floor
+bot beats a lower rung or merely never loses to it. Recovered, the floor bot beats all four:
+sitting duck 160 of 160, spinner 121 wins and 39 draws, rammer 158, circle strafer 160.
+
+### Cyclic triples do exist inside the pre-registered arms, and three of five are not contests
+
+Searching all 14,190 triples over the 45 objects under one stated relation (A beats B iff
+`W(A,B) > 0.5`, draws not beating), 13 are cyclic, 5 of them over pairs the pre-registered run
+already measured. All 13 run through an arm D champion; arms S and L contribute none.
+
+**Three of the five have a middle leg that cannot deal damage.** The sitting duck "does nothing at
+all" and the spinner has NO GUN (`robo_gauntlet` lines 14 and 232), so "sitting duck beats d2008 at
+0.66875" and "spinner beats d2001 at 0.78125" are the champion **killing itself**, not losing a
+fight. Those three are self-destruction artifacts and must not be read as strategic
+non-transitivity. The two that survive the objection both run through the **rammer**, which can
+deal damage: `predictive_gun` beats rammer 158 of 160, rammer beats d2003 at 0.70625 and d2007 at
+0.63125, and both champions beat `predictive_gun`.
+
+Two scope corrections travel with that. The feed addendum's headline wording, "A PREREGISTERED
+CYCLIC TRIPLE EXISTS", is tighter than the analysis supports and is now in an append-only file: the
+**pairs** are pre-registered measurements, while the relation, the 45-object enumeration and the
+notion of a cycle were all chosen post hoc with the numbers on screen. And because arm D trained on
+the floor rung alone, it never saw the rung that beats it, so this is a statement about the
+**curriculum**, not about the arena. It is the observable IF-10 was written to catch.
+
+### The four fixes, and where each is recorded
+
+| fix | outcome | record |
+|---|---|---|
+| `inverted/1` widened to four lower rungs, draw-parked clause, per-seed count | arm D goes 5 of 10 to **8 of 10**; the median champion, seed 2007, now FIRES on the rammer where it was quiet. Arms S and L stay 0 of 30 under both predicates, so the widening manufactures nothing. **This document's advance prediction that widening flips IF-10 loud on arm D HELD.** Seed 2010 fires only on the new draw-parked clause. | `exp066_flag_fixes.txt` |
+| IF-8's function replaced | **IF-8 itself remains UNTESTABLE as pre-registered** and that stands permanently; `train_w` is 1.0000 for 40 of 40 on a 12-match split. The replacement is a **NEW POST-HOC** diagnostic over the honest three-way split, train 12 / calibration 60 / held out 160, the calibration starts never having been used to measure any champion. Evaluating archived champions on them is match replay, not an arm re-run. | `exp066_flag_fixes.txt` |
+| `scripted_null/1` returns `{Kind, W, L, D}` | above | `exp066_recovered_rates_and_null_fix.txt` |
+| the mis-scaled synthetic null | fixed at the source, in the units: `xp_from_wins/2` stores the two win rates of a synthetic cell, which is what the observed matrix stores, so one differencing operator is correct for both. No compensating factor at any call site. The as-run construction is kept verbatim so both columns come off the same draws, and the factor-of-two band halving is printed as an identity rather than asserted. **The corrected null is still NOT conditioned on observed edge decisiveness, so it remains unusable as the reference**; fixing the arithmetic did not make it the right null. | `exp066_recovered_rates_and_null_fix.txt` |
+
+Two disclosures about this work package's own instructions, recorded because they were caught by
+the agents rather than by the author. The acceptance figures quoted for the null fix were
+misattributed to `exp066_verify_null_scaling.escript`; they are in fact the band-0.10 corrected row
+of `exp066_crossplay_null_audit.txt`, drawn at a different seed. Nothing was adjusted to match them.
+And `exp066_crossplay.txt` still carries its mis-scaled null block, deliberately: rewriting it would
+destroy the evidence of the defect the audit quotes.
+
+### The within-tier recount, and its own conclusion refuted
+
+The unsigned cross-play note's first owed computation is done: `exp066_within_tier_recount.txt`,
+independently reproduced number for number in `exp066_within_tier_verify.txt`. Inside the
+13-champion kill mode tier alone the cycle count is 8 / 4 / 4 against 49 / 18 / 12 over the full
+matrix, and most of the full matrix's cycles span the tier boundary.
+
+**The recount's reading of its own result is refuted**, and by something more interesting. Every
+all-kill cycle at every band contains seed 2003 or seed 2013, the kill tier's long-standoff
+behavioural outliers. Remove those two and the count is **zero at all three bands**
+(`exp066_residue_and_inv0.txt` section B). So partitioning on competence was not sufficient: the
+residue tracks **regime** boundaries, not competence boundaries, which is what the unsigned note
+predicted in advance and what the recount claimed to have excluded. Both corrections are stated in
+the recount record itself.
+
+One counting rule falls out of it and is now binding on the next rung. The recount's band-0.10
+decisive-edge and cyclable-triple counts are one edge high because a float band test can admit an
+edge whose margin is exactly the band, and 0.10 is exactly 16/160. **Count integers.** The cycle
+counts are unaffected.
+
+Nothing in this section is signed. It records implemented fixes, one refuted claim of this
+document's own, and pointers. The probes it draws on remain exploratory and unregistered.

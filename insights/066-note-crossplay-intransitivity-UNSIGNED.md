@@ -78,6 +78,16 @@ not one-match artifacts. **Non-zero intransitivity exists in this substrate.** W
 is every comparative claim attached to it, including "genuine cycles exist where the previous
 substrate produced none" and "roughly a fifth of the coin-flip rate".
 
+> **AMENDED 2026-07-30, and the surviving sentence is now conditional.** The within-tier recount
+> below localises all 12: every one contains a champion from a long-standoff behavioural regime, and
+> over the 11 champions that remain when the two long-standoff outliers are dropped the count is
+> **zero at all three bands**. So "non-zero intransitivity exists in this substrate" holds as
+> written, and the honest form of it is narrower: **intransitivity here appears only where two
+> different behavioural regimes meet, and not among champions of one regime.** Two further
+> qualifications from the same reads: half the band-0.15 residue clears the band by 0.00625, which
+> is half of one flipped match out of 30,400, and the four cycles at bands 0.10 and 0.15 are not
+> four independent structures but hang on two shared edges, (2001,2013) and (2003,2020).
+
 ## Full configuration
 
 The earlier pass's configuration was unrecoverable, which was one of the gate's findings, so this is
@@ -297,8 +307,9 @@ Everything below is a limit on this probe, not a caveat on EXP-066's gate.
   distinct, not differently-scored versions of one policy: the low tier closes to ram contact (tenth
   percentile of perceived range 6.2 to 13.3 whole units) and the high tier never does (143.7 to
   258.2). **A matrix containing two tiers can manufacture cycles at the tier boundary, which would be
-  a training-outcome artifact rather than a fact about the strategy space.** The within-tier recount
-  is **NOT DONE** and is the first computation owed here.
+  a training-outcome artifact rather than a fact about the strategy space.**
+  **DONE 2026-07-30, and the answer goes further than this bullet expected.** See the new section
+  "The within-tier recount, and why it moves the axis" below.
 - **Determinism.** The engine, the opponents and the starts are all deterministic, so every cell is a
   fixed game. Nothing anywhere tests robustness to opponent-side perturbation.
 - **Unregistered and self-calibrated throughout.** Bands, counter, cell size and nulls were all
@@ -386,13 +397,70 @@ where stated, and no arm is re-run anywhere.
    The true share is 472 of 30,400.
 8. **The match-level null is mis-scaled by a factor of two** (`xp_from_pairs/2` stores margins,
    `xp_mg/1` differences them again), so the record's band-0.10 null row is a band-0.05 row, and
-   correcting it reverses the sign of the comparison. **Not fixed in the runner.** Audited and
-   quantified here; the runner still contains the defect, and a future rung that reuses
-   `xp_from_pairs/2` will reproduce it.
+   correcting it reverses the sign of the comparison. **FIXED IN THE RUNNER 2026-07-30**, at the
+   source and in the units: `xp_from_wins/2` stores the two win rates of a synthetic cell, which is
+   what the observed matrix stores, so one differencing operator is now correct for both. No
+   compensating factor at any call site; the as-run construction is kept verbatim so both columns
+   come off the same draws and the halving prints as an identity. Record:
+   `programmes/p7_coevolution/exp066_competence_floor/exp066_recovered_rates_and_null_fix.txt`.
+   Two things did NOT change. `exp066_crossplay.txt` still carries the mis-scaled block, on purpose,
+   because rewriting it would destroy the evidence of the defect this list documents. And **the
+   corrected null is still not conditioned on observed edge decisiveness, so it remains unusable as
+   the reference** and defect 9 stands: fixing the arithmetic did not make it the right null.
 9. **No null in the record is conditioned on the observed edge decisiveness.** The orientation null
    in this note is, and it is the reference a future rung should register. It is computed by a script
    in `scripts/`, not by the runner.
-10. **The two-tier composition of the matrix is unaddressed.** The within-tier recount is owed.
+10. **The two-tier composition of the matrix is unaddressed.** ~~The within-tier recount is owed.~~
+    **DONE 2026-07-30**, and it found that the tier axis was the wrong axis. See the section below.
+11. **The band test was a FLOAT comparison** (added 2026-07-30). Every margin is a multiple of
+    1/160 and the band 0.10 is exactly 16/160, so one edge sits exactly on the band and a strict `>`
+    against a float band can admit it. The within-tier recount's band-0.10 decisive-edge and
+    cyclable-triple counts are one edge high for this reason; its cycle counts are unaffected, and
+    bands 0.05 and 0.15 are unaffected because no edge sits on either. The next rung counts
+    integers: `2K - M > B*M`, where `B*M` is 8, 16 and 24 out of 160, is exact.
+
+## The within-tier recount, and why it moves the axis
+
+Added 2026-07-30. Records:
+`programmes/p7_coevolution/exp066_competence_floor/exp066_within_tier_recount.txt` (independently
+reproduced number for number in `exp066_within_tier_verify.txt`) and
+`exp066_residue_and_inv0.txt` section B. Still exploratory, still unregistered, still signs nothing.
+
+Inside the 13-champion kill mode tier alone, at bands 0.05 / 0.10 / 0.15, the cycle count is
+**8 / 4 / 4** against 49 / 18 / 12 over the full 20-champion matrix, and 41 of 49, 14 of 18 and 8 of
+12 of the full matrix's cycles span the tier boundary. Not one cycle at any band has all three
+members in the near-parity tier, and no cycle anywhere contains seed 2016, the seed in neither tier.
+Tier assignment used the insight's own bimodality definition over held-out win rate against the floor
+bot and was cross-checked against two independent classifiers that agree seed for seed.
+
+So the literal answer is that the count does not collapse. **The reading that goes with it does.**
+
+Every all-kill cycle at every band contains seed 2003 or seed 2013, and those two are the kill
+tier's **long-standoff** outliers: mean standoff range 294.0 and 308.3 units against 182.7 to 214.6
+for the other eleven. Drop them and the 11 remaining champions give **zero cycles at all three
+bands**, against roughly 7.9 / 3.6 / 2.4 expected at the full-matrix rate. Partitioning on
+**competence** was therefore not sufficient. The residue is the same regime-boundary mechanism one
+level down, on the **behavioural** axis.
+
+That is what item 4 of "What phase 1 should take from this" predicted without being able to test it:
+if a cycle exists at all it is most likely to be found between regimes rather than within one. The
+prediction held, and it kills the recount's own claim to have found cycles "among peers".
+
+Two corrections to how the boundary result should be read, both from adversarial passes:
+
+- **The spanning share has no baseline as stated.** 84 / 78 / 67 percent spanning sounds decisive,
+  but uniform allocation over cyclable triples already gives 67.7 / 63.1 / 61.6 percent. At band
+  0.15 the effect is close to nothing.
+- **The orientation null cannot carry a per-triple conclusion.** It preserves each observed absolute
+  margin and randomises signs, so it preserves no strength structure and any matrix with a dominance
+  ordering falls far below it. It speaks to the global ordering, not to whether particular triples
+  are cyclic. The recount used it as a test after introducing it as a reference; that step is
+  withdrawn in the record.
+
+**What this means for phase 1's seeding**, which is the only decision it touches: a population drawn
+across behavioural regimes and a population drawn from one regime are different experiments, and
+which one is being run has to be a recorded pre-committed choice rather than a by-product of which
+champions happened to clear the floor.
 
 Defects 1 through 7 were found by a CLAIM gate on the draft. Defects 8 through 10 were found while
 writing this note, by checking the null the gate had accepted.
