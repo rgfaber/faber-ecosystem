@@ -12,11 +12,33 @@ Primary programme: **P7 (Coevolution)**. Later, and separately, **P5 (Scale / Su
 > cycling dynamics that the bare grid refused to produce? Everything mesh-facing is deferred
 > behind a signed answer to that question.
 
-**Where it stands, 2026-07-30.** Phase 0 is CLOSED and the competence floor is CLEARED (signed
-insight 066, with a dated correction appended to it). Phase 1 is PRE-REGISTERED, DESIGN-gated
-twice at BUILD_WITH_CHANGES, and NOT RUN: no runner exists. Nothing mesh-facing has started and
-nothing will until the cycling question is signed. Section 6 carries both statuses in full, with
-the pointers.
+**Where it stands, 2026-07-30 (revised twice the same day; the earlier version of this paragraph
+was stale in three ways and is corrected below).** Phase 0 is CLOSED and the competence floor is
+CLEARED (signed insight 066, with a dated correction appended to it in which a claim that insight
+itself made is refuted).
+
+**Phase 1 is PARKED, not merely unrun.** It was DESIGN-gated FOUR times, not twice:
+BUILD_WITH_CHANGES with nine required changes, BUILD_WITH_CHANGES with six, **REDESIGN** with
+seven, and **REDESIGN again**, unanswered. No runner exists and none may be written. The reason is
+a diagnosis and not fatigue: phase 0 established that this strategy space is very nearly a single
+transitive ladder whose small cyclic residue tracks BEHAVIOURAL REGIME rather than competence and
+vanishes when two long-standoff outliers are dropped, so phase 1 asks whether coevolution exploits
+cyclic pockets in a space our own measurements say has almost none. Section 6 carries the full
+account.
+
+**THE PHASE ORDERING IS REVERSED, and the previous version of this paragraph asserted the
+opposite.** It said "nothing mesh-facing has started and nothing will until the cycling question is
+signed". That is no longer the plan and no longer true. A space with real cyclic pockets needs many
+INDEPENDENTLY TRAINED populations from different people under uncoordinated regimes, which twenty
+champions from one arm of one optimiser cannot supply and measurably do not. So phase 4's ranked
+mesh visits are the PRECONDITION for the cycling question being askable, not a reward for having
+answered it. The game half now drives and the research half rides along.
+
+**Mesh-facing work HAS started.** The controller was extracted into the engine library as
+`robo_pilot` (section 5), because the library could simulate a match and could not drive one, and
+the extraction is proven equivalent over 3,200 matches and 599,859 turns with zero divergences. Two
+small pre-registrations follow it, `exp068` (cross-machine replay) and `exp069` (how narrow the
+floor result is), both DESIGN-gated twice at BUILD_WITH_CHANGES and neither yet at BUILD.
 
 ---
 
@@ -440,3 +462,106 @@ so it is justified with zero external users, which was the adversary's original 
 - [`CHARTER_P2_SEARCH_STRATEGIES.md`](CHARTER_P2_SEARCH_STRATEGIES.md) — where the optimiser
   question is parked, and the reason the competence floor exists
 - [`PLAN_PROGRAMMES_ROOT.md`](PLAN_PROGRAMMES_ROOT.md) — the programme map
+
+---
+
+## 12. Update 2026-07-30: the extraction is proved, two more pre-registrations sit behind their gate
+
+Appended, nothing above rewritten. None of this moves the phase 0 verdict in section 6 or the
+signed floor result in insight 066.
+
+### 12.1 The controller extraction is measured, not taken on trust
+
+Phase 0's controller was written inside the experiment runner in `faber-programmes`, because the
+module the pre-registration named did not exist at the pinned engine commit and the pin is the
+provenance of every phase 0 number. That controller has since been moved into the engine as
+`faber-tweann/src/robo_pilot.erl`, and the move called itself "behaviour-identical by
+construction", which is a claim about how carefully somebody copied rather than a measurement.
+**The replay that turns it into a measurement has now been run, and it passed.**
+
+| | |
+|---|---|
+| Verdict | EQUIVALENT |
+| Scale | 20 archived arm S champions, all 80 pre-registered held-out starts, both seats, **3,200 matches** |
+| Turn-by-turn | **599,859 turns compared, 0 intent divergences, 0 pilot-state mismatches**, no first divergence |
+| Held-out endpoint | all **20 of 20** seeds agree exactly on W, L and D across three columns (archived feed, the runner's own `heldout/3`, `robo_pilot`), **0 match-level mismatches** per column, median held-out W **0.9750** in all three |
+| Engine unchanged | exp066's `gates/0` passes **7 of 7** at the bumped pin; golden match vector `DFCD8106EDC9AE214F6AE99BB5F4988FE441243284A6D3769634D778B3895E88` unchanged |
+| Can it go red | yes, shown: three corruptions of a COPY of the module diverge in **240, 240 and 190** of 240 matches |
+| Pin | bumped deliberately, replay only, `a5e8bcfc` to `8556d7fd`; the delta is 2 commits and 3 files, none in the match path |
+| Record | `faber-programmes/programmes/p7_coevolution/exp066_competence_floor/exp066_pilot_extraction_equivalence.txt` |
+
+Two properties of this replay are worth carrying forward, because they are why it is evidence.
+The two pilot memories were threaded independently from the same observations and compared as
+terms, so agreeing intents cannot be an accident of the states these matches happen to visit. And
+outcomes were compared match by match as `{alive, opp_alive, dealt, taken, turns}`, not as rates,
+so two defects cannot cancel inside 160 matches and pass.
+
+**Scope, from the record's own section 5.** Equivalence holds on the states those 3,200 matches
+visit, against the `predictive_gun` floor bot, for arm S genomes of topology 17-12-5. It is not a
+proof over all inputs. And it does **not** unblock the mesh half on its own: the 120-start
+generator with its measured heading-offset correction, and the train/held-out/calibration split,
+are still stranded in the research runner, while `robo_match:starts/0` in the engine returns six
+hand-written starts this research superseded. Two hosts that disagree about the start set produce
+results that cannot be compared.
+
+**Two corrections to that record, made the same day and left visible rather than swapped.** Both
+are in its red-check section and both are misattributions to `faber-tweann/test/robo_pilot_tests.erl`
+of things that file does not say.
+
+- It called the p3 perturbation, TANK_R 4608 to 4068, the transposition `robo_pilot_tests`
+  documents as having passed everything. That transposition is 4608 to **4680**, a different typo
+  (4680 raises the radius by 72, 4068 lowers it by 540). The red check's own reading survives,
+  since 4068 is the same class of open-ground-silent constant and does diverge in 190 of 240
+  matches, but the record now says which typo it ran and which it did not.
+- It said `robo_pilot_tests` records a first red check left green because a one-unit move in a
+  constant was absorbed by integer division. It records no such thing. What it records is a red
+  check that found the suite BLIND: swapping the channel blocks failed 5 tests and mistyping the
+  own_speed shift failed 1, while 4608 to 4680 passed everything, because the fixture stood in
+  open ground where `wall_danger` saturates to a silent zero and the radius cancels out.
+
+Both corrections were made in the harness's own format strings as well as in the persisted text,
+because a record that no longer matches the code that writes it is a record that has drifted. The
+two corrected blocks were compared string by string against
+`faber-programmes/experiments/exp066_pilot_extraction_equivalence_tests.erl` and agree exactly. The
+record was **not** regenerated end to end, and this note does not claim it was: regenerating it
+re-runs 3,200 replayed matches and three red checks to reproduce prose that was checked directly.
+
+Consequence for the two pre-registrations below: exp069 named this proof as OWED and as a
+precondition of its own IF-4. That precondition is discharged.
+
+### 12.2 exp068 and exp069: pre-registered, gated twice each, NOT RUN
+
+Two small experiments were pre-registered on 2026-07-30, one endpoint each, deliberately narrow
+after phase 1's pre-registration needed four gate rounds carrying a compound question.
+
+| | **exp068** | **exp069** |
+|---|---|---|
+| Question | do the four frozen golden vectors reproduce exactly on platforms other than the author's? | does the phase 0 floor result survive a mirrored opponent orbit (arm P) and a flattened range-power rule (arm G)? |
+| Endpoint | golden-vector mismatches on the match path across a five-cell CI matrix; bar **zero** | median held-out win rate of the 20 arm S champions against the perturbed bot over the same 80 held-out starts, each arm read independently |
+| Bears on | section 3's determinism assumption and section 7's commit-reveal scheme, both of which are worthless if two honest hosts disagree | how far insight 066's 0.9750 generalises; it re-opens nothing about the unperturbed floor verdict |
+| DESIGN gate round 1 | BUILD_WITH_CHANGES, six changes, all applied and each landing site recorded | BUILD_WITH_CHANGES, seven changes, all applied and each landing site recorded |
+| DESIGN gate round 2 | BUILD_WITH_CHANGES | BUILD_WITH_CHANGES |
+| Round-2 changes | **NOT applied.** The change list is not in any persisted file and is not reconstructed from memory; both documents say so in their verdict sections. | **NOT applied**, same reason, same place |
+| State | NOT RUN. No workflow file. | NOT RUN. No runner. |
+
+**Both are blocked, and the block is the standing rule rather than a judgement about the designs.**
+No experiment code before the gate returns BUILD, and BUILD_WITH_CHANGES with the changes unapplied
+is not BUILD. What is owed for each is the round-2 change list, recovered from the gate rather than
+re-derived, applied, and recorded in a table like round 1's.
+
+Two findings from applying round 1 are worth surfacing here because they correct facts this plan's
+readers would otherwise carry:
+
+- **The golden vectors have only ever run under one OTP release.** The author's box is OTP 29.0.2,
+  erts 17.0.2; the repository moved to OTP 29 on 2026-07-21 and every golden vector was committed
+  on 2026-07-29 or later. There is no CI in `faber-tweann`, so there has never been a second
+  observer. Section 3 calls determinism a day-one design decision, and it is, but off this one box
+  it is an argument and not a measurement.
+- **A full `rebar3 eunit` is not a usable CI instrument for those vectors.** Measured, not assumed:
+  it did not finish within 1200 seconds on the author's box
+  (`faber-programmes/programmes/p7_coevolution/exp068_cross_machine_replay/suite_runtime_probe.txt`,
+  produced by `faber-programmes/scripts/exp068_suite_runtime_probe.sh`). exp068's instrument is
+  narrowed to the four modules that carry the endpoint.
+
+Pre-registrations: `faber-programmes/programmes/p7_coevolution/exp068_cross_machine_replay/` and
+`faber-programmes/programmes/p7_coevolution/exp069_floor_result_breadth/`.
