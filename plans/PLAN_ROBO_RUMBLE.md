@@ -12,6 +12,12 @@ Primary programme: **P7 (Coevolution)**. Later, and separately, **P5 (Scale / Su
 > cycling dynamics that the bare grid refused to produce? Everything mesh-facing is deferred
 > behind a signed answer to that question.
 
+**Where it stands, 2026-07-30.** Phase 0 is CLOSED and the competence floor is CLEARED (signed
+insight 066, with a dated correction appended to it). Phase 1 is PRE-REGISTERED, DESIGN-gated
+twice at BUILD_WITH_CHANGES, and NOT RUN: no runner exists. Nothing mesh-facing has started and
+nothing will until the cycling question is signed. Section 6 carries both statuses in full, with
+the pointers.
+
 ---
 
 ## 1. Why this substrate, stated honestly
@@ -179,6 +185,37 @@ against the gauntlet on **one box**.
 
 No ReckonDB. No evoq. No mesh. Those in phase 0 would eat the budget the phase exists to protect.
 
+**STATUS: CLOSED 2026-07-30. The floor is CLEARED**, signed insight
+[`066`](../insights/066-evolution-clears-the-robo-rumble-competence-floor.md): median held-out win
+rate 0.9750 against the pre-registered bar of 0.5748, 19 of 20 seeds at the reliability line, and a
+random-genome null of 0.0125. Kill gate 0a held. **Kill gate 0b did not gate**: the hand
+construction scored 0.0000, and the rule that made it gate was removed before the run because it
+reinstated the dependency the DESIGN gate had called fatal. Representability is settled a fortiori
+by evolved champions that beat the predictive gun, so arm C is retired rather than repaired. A
+90-parameter LINEAR map over the engineered encoding also clears (0.9406), which the phase 0
+pre-registration had pre-committed as the likely reading, so it is confirmed rather than
+discovered: the nonlinear work is in the encoder.
+
+Three things landed against insight 066 after it was signed, all dated 2026-07-30, all recorded
+rather than folded in, and none of them moving the floor verdict:
+
+- The insight carries an appended dated section, "APPENDED CORRECTION AND POINTER", which
+  **refutes a claim the insight itself made**. Its final section asked for a recovery on the
+  grounds that it was the missing third leg of a candidate intransitive triple. The recovery was
+  done and the candidate does not close: the sitting duck takes 1 win and 157 draws of 160 against
+  arm D seed 2004, and draws count as not beating. The number the insight asked for is the number
+  that refuted it.
+- The unsigned cross-play note was **amended the same day**, and its own within-tier recount
+  conclusion is refuted with it: the cyclic residue tracks **regime**, not tier. The note's band
+  test was also a float comparison on margins that are all multiples of 1/160.
+- Four persisted follow-up records now sit beside the phase 0 pre-registration in
+  `faber-programmes/programmes/p7_coevolution/exp066_competence_floor/`:
+  `exp066_recovered_rates_and_null_fix.txt`, `exp066_flag_fixes.txt`,
+  `exp066_within_tier_recount.txt` with its independent verification, and
+  `exp066_residue_and_inv0.txt`.
+
+Phase 1 is unlocked by the FLOOR, not by the cross-play matrix, and the floor is cleared.
+
 ### Phase 1 — the cycling question (target: 2 weeks, P7)
 
 Coevolution on **one island**. Champion archive every N generations, content-addressed with
@@ -193,6 +230,39 @@ detector over the archive.
 - Both outcomes are signable. A confirmed cycle is the first positive open-endedness signal the
   corpus has produced. A confirmed no-cycle, **above the competence floor**, is a much stronger
   version of the grid's negative and closes the substrate-difference hypothesis honestly.
+
+**STATUS: PRE-REGISTERED 2026-07-30, NOT RUN.** The three paragraphs above are the plan's version of
+phase 1 and are kept as the record of what was planned. The live specification is the
+pre-registration, which has outgrown them:
+
+`faber-programmes/programmes/p7_coevolution/exp067_coevolution_cycling/exp067_coevolution_cycling.md`
+
+is its root, and the body is five parts beside it. **DESIGN gate: BUILD_WITH_CHANGES twice**, round
+1 with nine required changes and round 2 with six, all fifteen applied in place, no redesign asked
+for at either round. No arm has been run, no runner has been written, no panel has been measured
+and no verdict exists; by this front's standing rule no experiment code is written until the gate
+returns BUILD.
+
+**The question as stated above is not the question the pre-registration asks, and the difference is
+load-bearing.** Phase 0's cross-play probe suggests a landscape that is very nearly a single
+transitive competence ladder carrying a small residue of cyclic pockets. In such a landscape "does
+this substrate produce intransitivity" is too coarse, because coevolution can (a) find and exploit
+the cyclic pockets or (b) climb the transitive backbone while the pockets sit unvisited, and the
+two produce nearly identical champion trajectories with opposite conclusions. Separating (a) from
+(b) is the experiment. The probe is not a precondition and does not decide whether phase 1 runs.
+
+**The mandatory control survives**, as arm A3: the live population against the frozen
+time-shuffled archive, paired with its coupled arm on a shared optimiser random-number stream so
+generation 1 is bit-identical across arms and the seed-level confound is removed by construction.
+
+**Two calibration records are INPUTS to the pre-registration rather than results of it**, because
+the round-2 gate required Null A to be run on phase 0's persisted matrix before any runner existed:
+`exp067_null_a_calibration.txt` and an independent `exp067_null_a_verification.txt` (139 tested
+comparisons, 0 disagreements, plus a closed form with no RNG). Running it changed the design and
+half of what had been claimed for Null A is falsified in the pre-registration's own text: the fit
+gate width survived on its own measurement and was kept, the per-run rate did not, and the
+family-wise level of 3.39e-5 claimed for the 3-of-13 threshold is **withdrawn with no level
+replacing it**, with 3-of-13 retained and re-labelled a within-arm replication requirement.
 
 ### Phase 2 — islands (P5, and a SEPARATE question)
 
@@ -304,6 +374,13 @@ so it is justified with zero external users, which was the adversary's original 
 
 ## 11. Related
 
+- [`../insights/066-evolution-clears-the-robo-rumble-competence-floor.md`](../insights/066-evolution-clears-the-robo-rumble-competence-floor.md)
+  — phase 0's signed insight, with its own appended dated correction
+- `faber-programmes/programmes/p7_coevolution/exp066_competence_floor/` — phase 0's
+  pre-registration, runner, feed and the four follow-up records
+- `faber-programmes/programmes/p7_coevolution/exp067_coevolution_cycling/` — phase 1's
+  pre-registration (root plus five parts), the two Null A calibration records, and the
+  losslessness record for the split
 - [`SYNTHESIS_P7.md`](SYNTHESIS_P7.md) — what the closed programme established and its limitations
 - [`PLAN_FLATLAND.md`](PLAN_FLATLAND.md) — the front this succeeds, and why it closed
 - [`CHARTER_P7_COEVOLUTION.md`](CHARTER_P7_COEVOLUTION.md) — the primary programme

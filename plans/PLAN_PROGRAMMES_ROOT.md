@@ -66,6 +66,18 @@ uninterpretable below the level at which counter-strategies are possible. Phase 
 library + scripted gauntlet + cross-box replay CI + does evolution reach the floor. Nothing
 mesh-facing until the cycling question is signed.
 
+**Robo Rumble, where it stands 2026-07-30.** **Phase 0 CLOSED**: evolution clears the competence
+floor at a median held-out 0.9750 against a pre-registered bar of 0.5748, signed insight
+[`066`](../insights/066-evolution-clears-the-robo-rumble-competence-floor.md), which now carries
+its own appended dated correction refuting a candidate intransitive triple the insight itself had
+asked for. **Phase 1 PRE-REGISTERED and NOT RUN**: the specification is
+`faber-programmes/programmes/p7_coevolution/exp067_coevolution_cycling/exp067_coevolution_cycling.md`
+(a root plus five parts), DESIGN-gated twice at BUILD_WITH_CHANGES with all fifteen required
+changes applied, and no runner exists yet. It sharpens the plan's binary question, which phase 0
+made too coarse, into whether coevolution FINDS AND EXPLOITS the cyclic pockets or CLIMBS THE
+TRANSITIVE BACKBONE past them, because in a nearly transitive landscape those two produce nearly
+identical champion trajectories and opposite conclusions.
+
 The axes are chosen to be near-orthogonal so insights compose: a finding on one
 axis holds while the others vary. P6 is separate from P1 because the same
 phenotype can be reached by a direct or an indirect encoding (encoding changes
