@@ -8,9 +8,8 @@ Faber is a BEAM-native neuroevolution engine (an Erlang rewrite of Gene Sher's
 DXNN2) and the disciplined research corpus around it (`insights/`, signed and
 monotonically numbered). The programmes below are offered to the **BEAM Campus**
 research commons as its neuroevolution track; `beam-campus-net` surfaces them as
-the public face. GitHub is canonical (since 2026-07-26): push the faber repos to
-their `github` remote, not to Codeberg. Many clones still have `origin` pointing
-at Codeberg, so name the remote explicitly until origins are flipped.
+the public face. GitHub is canonical (since 2026-07-26); every clone's `origin`
+points there.
 
 ---
 

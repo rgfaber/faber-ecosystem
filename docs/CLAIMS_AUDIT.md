@@ -87,7 +87,7 @@ and build-file metadata. Several of its findings are already fixed.
 | `README.md` | 7 | architecture | **correct** | This is an **enterprise-only** package that provides 10-15x performance improvements over pure Erlang fallback |
 | `README.md` | 148 | performance | **delete** | Typical speedups over pure Erlang:  \\| Operation \\| Speedup \\| \\|-----------\\|---------\\| \\| Network ev |
 | `README.md` | 111 | performance | **correct** | ### SIMD Batch Activations - `tanh_batch/1`, `sigmoid_batch/1`, `relu_batch/1`, `softmax_batch/1` - `activatio |
-| `README.md` | 14 | dependency | **keep** | {deps, [     {faber_tweann, "~> 1.0"},     {faber_nn_nifs, {git, "git@codeberg.org:rgfaber/faber-nn-nifs.git", |
+| `README.md` | 14 | dependency | **keep** | {deps, [     {faber_tweann, "~> 1.0"},     {faber_nn_nifs, {git, "git@github.com:rgfaber/faber-nn-nifs.git", |
 | `README.md` | 187 | architecture | **correct** | - [faber_tweann](https://hex.pm/packages/faber_tweann) - Community edition on hex.pm |
 | `src/faber_nn_nifs.app.src` | 2 | architecture | **correct** | {description, "High-performance Rust NIFs for Faber Neuroevolution (Enterprise)"} |
 
